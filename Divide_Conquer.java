@@ -35,9 +35,37 @@ public class Divide_Conquer {
             arr[i] = temp[k];
         }
     }
+
+    public static void QuickSort(int Arr[] , int si , int ei){
+        if (si >= ei) {
+            return ;
+        }
+
+        int Pidx = Partition(Arr , si , ei);
+        QuickSort(Arr, si , Pidx-1);
+        QuickSort(Arr, Pidx+1 , ei);
+    }
+    public static int Partition(int Arr[] , int si , int ei){ 
+        int pivot = Arr[ei];
+        int i = si-1;
+        for(int j = si ; j<ei ; j++){
+            if(Arr[j] < pivot){
+                i++;
+                int temp = Arr[j];
+                Arr[j] = Arr[i];
+                Arr[i] = temp;
+            }
+        }
+        i++;
+        int temp = pivot;
+        Arr[ei] = Arr[i];
+        Arr[i] = temp;
+        return i;
+    }
     public static void main(String args[]){
         int Array[] = {2,4,6,1,3,5};
-        mergSort(Array, 0, Array.length-1);
+        // mergSort(Array, 0, Array.length-1);
+        QuickSort(Array, 0, Array.length-1);
         System.out.print("Sorted Array = { ");
         for(int i = 0 ; i < Array.length ; i++){
             System.err.print(Array[i] +" ");

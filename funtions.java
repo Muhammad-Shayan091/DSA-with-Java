@@ -1,6 +1,18 @@
 import java.util.*;
 public class funtions {
 
+    public static int floorSqrt(int n){
+        if(n==0 || n==1){
+            return n;
+        }
+
+        int i=1;
+        while (i*i <= n) {
+            i++;
+        }
+
+        return i-1;
+    }
     // Calculate Factorial Of a Number
     public static int Factorial(int n) {
         int fact = 1;
@@ -227,17 +239,23 @@ public class funtions {
         // int Snumber = sc.nextInt();
         // sumDigits(Snumber);
 
-        // Question 4
+        // // Question 4
         
-        System.out.print("Enter number 1 : ");
-        int numb1 = sc.nextInt();
-        System.out.print("Enter number 2 : ");
-        int numb2 = sc.nextInt();
-        System.out.println((int)Math.min(numb1, numb2));
-        System.out.println((int)Math.max(numb1, numb2));
-        System.out.println((int)Math.pow(numb1, numb2));
-        System.out.println((int)Math.abs(numb1));
-        System.out.println((int)Math.sqrt(16));
+        // System.out.print("Enter number 1 : ");
+        // int numb1 = sc.nextInt();
+        // System.out.print("Enter number 2 : ");
+        // int numb2 = sc.nextInt();
+        // System.out.println((int)Math.min(numb1, numb2));
+        // System.out.println((int)Math.max(numb1, numb2));
+        // System.out.println((int)Math.pow(numb1, numb2));
+        // System.out.println((int)Math.abs(numb1));
+        // System.out.println((int)Math.sqrt(16));
+
+        // Practice Question
+        System.out.print("Enter number : ");
+        int num = sc.nextInt();
+        int Result = floorSqrt(num);
+        System.out.println("Our Floor Square Root for : "+num+" : Is : "+Result);
 
 
 

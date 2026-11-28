@@ -149,6 +149,50 @@ public static void merge(String arr[], int si, int mid, int ei) {
         }
         return arr[res];
     }
+
+    public static int inversion_Count(int Arr[] , int si , int ei){
+        if(si>=ei){
+            return 0;
+        }
+
+        int mid = si + (ei-si)/2;
+        int left = inversion_Count(Arr, si, mid);
+        int right = inversion_Count(Arr, mid+1, ei);
+        int cross = merge_Cross(Arr,si ,mid ,ei);
+        return left + right + cross;
+    }
+
+    public static int merge_Cross(int Arr[] , int si , int mid , int ei){
+        int temp[] = new int[ei-si+1];
+        int i = si;
+        int j = mid+1;
+        int k = 0;
+        int count = 0;
+
+        while (i<=mid && j<=ei) {
+            if(Arr[i] > Arr[j]){
+                count += mid-i+1;
+                temp[k++] = Arr[j++];
+            }else{
+                temp[k++] = Arr[i++];
+            }
+        }
+
+        while (i<=mid) {
+                temp[k++] = Arr[i++];
+        }
+
+        while (j<=ei) {
+                temp[k++] = Arr[j++];
+        }
+
+        for(i=si , k = 0 ; k< temp.length ; k++ , i++){
+            Arr[i] = temp[k];
+        }
+
+        return count;
+
+    }
     public static void main(String args[]){
         int Array[] = {4,5,6,0,1,2,3};
         // mergSort(Array, 0, Array.length-1);
@@ -173,13 +217,18 @@ public static void merge(String arr[], int si, int mid, int ei) {
         // System.out.println("Majority Element in Array Is : "+Majority_element);
 
         // Question : 3 Inversion Problem 
-        // for(int i = 0 ; i < Array.length ; i++){
-        //     for(int j = i+1 ; j< Array.length ; j++){
-        //         if(Array[i]>Array[j]){
-        //             System.out.println("("+Array[i]+","+Array[j]+")");
-        //         }
-        //     }
-        // }
+        for(int i = 0 ; i < Array.length ; i++){
+            for(int j = i+1 ; j< Array.length ; j++){
+                if(Array[i]>Array[j]){
+                    System.out.println("("+Array[i]+","+Array[j]+")");
+                }
+            }
+        }
+
+        // Question : 3 Inversion Problem by Recursion 
+        int Total_Inversions = inversion_Count(Array, 0, Array.length-1);
+        System.out.println("Total Inversions : "+Total_Inversions);
+
 
     }
 }

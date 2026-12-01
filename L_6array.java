@@ -109,6 +109,17 @@ public class array {
         System.out.println("Minimum Sub-array Sum : " + min_sum);
     }
 
+    // Maximum Sub-Array Sum 
+
+    public static void subArraySum(int Arr[]){
+        int currSum = Arr[0];
+        int ans = Arr[0];
+        for(int i=1 ; i<Arr.length ; i++){
+            currSum = Math.max(currSum+Arr[i], Arr[i]);
+            ans = Math.max(ans, currSum);
+        }
+        System.out.println("Maximum Sub-Array Sum : "+ans);
+    }
     // Maximum Sub-array Sum through Prefix array
     public static void subarrSum(int Arr[]) {
         int Prefix[] = new int[Arr.length];
@@ -265,13 +276,14 @@ public class array {
         // pairs(pairsArray);
 
         int subArray[] = {1,2,3,4,5,6};
-        subarrays(subArray);
-        subarrSum(subArray);
-        int kdarray[] = {-2,-3,4,-1,-2,1,5,-3};
-        kadanes(subArray);
-        kadanes(kdarray);
-        int bestbuysell[] = {7,1,3,4,5,3};
-        bestbuysell(bestbuysell);
+        // subarrays(subArray);
+        // subarrSum(subArray);
+        // int kdarray[] = {-2,-3,4,-1,-2,1,5,-3};
+        // kadanes(subArray);
+        // kadanes(kdarray);
+        // int bestbuysell[] = {7,1,3,4,5,3};
+        // bestbuysell(bestbuysell);
+        subArraySum(subArray);
 
         
 

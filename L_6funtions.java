@@ -1,5 +1,5 @@
 import java.util.*;
-public class funtions {
+public class L_6funtions {
 
     public static int floorSqrt(int n){
         if(n==0 || n==1){
